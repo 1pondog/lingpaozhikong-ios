@@ -8,7 +8,7 @@ on:
 
 jobs:
   build:
-    runs-on: macos-15
+    runs-on: macos-26
 
     steps:
       - name: Checkout repository
@@ -16,7 +16,7 @@ jobs:
 
       - name: Ensure Metal Toolchain
         run: |
-          if ! xcrun -sdk iphoneos -find metal >/dev/null 2>&1; then
+          if ! xcrun -sdk iphoneos metal -v >/dev/null 2>&1; then
             xcodebuild -downloadComponent MetalToolchain
           fi
 
